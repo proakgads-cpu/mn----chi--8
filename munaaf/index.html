@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071110">
+  <title>Trade With Munaaf | Stock Market Education</title>
+  <meta name="description" content="Trade With Munaaf — స్టాక్ మార్కెట్ భావనలు, మార్కెట్ అవగాహన, విద్యా సమాచారం. ఇది విద్యా ప్రయోజనాల కోసం మాత్రమే.">
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1180050304978598');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1180050304978598&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071110;
+      --panel: rgba(15, 34, 30, .88);
+      --text: #f0f6ef;
+      --muted: #a8bbb2;
+      --line: rgba(220, 255, 235, .12);
+      --mint: #9af2c5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: max(12px, env(safe-area-inset-top)) 14px
+               max(12px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 18% 14%, rgba(48, 139, 96, .20), transparent 38%),
+        radial-gradient(ellipse at 88% 84%, rgba(30, 104, 86, .19), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, "Noto Sans Telugu", sans-serif;
+    }
+
+    .page {
+      width: min(100%, 430px);
+      max-height: 100%;
+      overflow: auto;
+      scrollbar-width: none;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(18px, 4.5vh, 30px) clamp(19px, 5vw, 30px) 17px;
+      background: linear-gradient(150deg, rgba(20, 43, 36, .94), var(--panel));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .42), inset 0 1px rgba(255,255,255,.04);
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .page::-webkit-scrollbar { display: none; }
+
+    .logo-wrap {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 13px;
+      padding: 3px;
+      border: 1px solid rgba(154, 242, 197, .65);
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(154,242,197,.28), rgba(154,242,197,.03));
+      box-shadow: 0 0 28px rgba(95, 221, 157, .22);
+    }
+
+    .logo-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #18332b;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--mint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 7vw, 34px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .headline {
+      margin: 11px auto 6px;
+      max-width: 340px;
+      font-size: clamp(16px, 4.6vw, 19px);
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .intro {
+      max-width: 350px;
+      margin: 0 auto 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .topics {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 17px;
+    }
+
+    .topic {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.035);
+      color: #d8e8df;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .join {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      border: 1px solid rgba(213,255,231,.55);
+      border-radius: 15px;
+      background: linear-gradient(110deg, #a6f5c9, #73d9a6);
+      box-shadow: 0 8px 24px rgba(88, 209, 143, .18);
+      color: #082016;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .035em;
+      text-decoration: none;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .join:active { transform: scale(.985); }
+    .join:hover { filter: brightness(1.04); }
+
+    .telegram-mark {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    .micro {
+      margin: 9px 0 13px;
+      color: #b8c9c0;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .disclaimer {
+      margin: 0 auto;
+      max-width: 350px;
+      color: #93a79c;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .legal-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 13px;
+    }
+
+    .legal-links button {
+      padding: 2px 0;
+      border: 0;
+      background: none;
+      color: #bdd6c8;
+      font: inherit;
+      font-size: 10px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, .74);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(100%, 520px);
+      max-height: min(82svh, 680px);
+      overflow: auto;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #10211d;
+      text-align: left;
+      box-shadow: 0 24px 80px rgba(0,0,0,.55);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-copy {
+      color: #c2d1c9;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .modal-copy h3 {
+      margin: 17px 0 5px;
+      color: var(--mint);
+      font-size: 13px;
+    }
+
+    .modal-copy p { margin: 7px 0; }
+
+    @media (max-height: 690px) {
+      .page { padding-top: 14px; padding-bottom: 12px; }
+      .logo-wrap { width: 60px; height: 60px; margin-bottom: 9px; }
+      .headline { margin-top: 8px; }
+      .intro { margin-bottom: 10px; font-size: 12px; }
+      .topics { margin-bottom: 12px; }
+      .join { min-height: 47px; }
+      .micro { margin: 7px 0 9px; }
+      .legal-links { margin-top: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="logo-wrap">
+      <img src="munaaf.jpg" alt="Trade With Munaaf logo"
+           onerror="this.style.display='none'">
+    </div>
+
+    <p class="eyebrow">స్టాక్ మార్కెట్ విద్య • Stock Market Education</p>
+    <h1>Trade With Munaaf</h1>
+
+    <p class="headline">
+      మార్కెట్‌ను అర్థం చేసుకోండి — నేర్చుకోవడం నుంచి ప్రారంభించండి
+    </p>
+
+    <p class="intro">
+      స్టాక్ మార్కెట్ భావనలు, మార్కెట్ పదజాలం మరియు రిస్క్ అవగాహన గురించి
+      విద్యా సమాచారం కోసం మా Telegram కమ్యూనిటీలో చేరండి.
+    </p>
+
+    <div class="topics" aria-label="విద్యా విషయాలు">
+      <span class="topic">మార్కెట్ బేసిక్స్</span>
+      <span class="topic">టెక్నికల్ భావనలు</span>
+      <span class="topic">రిస్క్ అవగాహన</span>
+    </div>
+
+    <a class="join" id="joinButton"
+       href="https://t.me/+dqmdIg9B0MthODRl"
+       target="_blank" rel="noopener noreferrer">
+      <svg class="telegram-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M21.4 4.6 18.2 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.6 13.5.7 12c-1.1-.3-1.1-1 .2-1.5L20 3.1c.9-.3 1.7.2 1.4 1.5Z"/>
+      </svg>
+      <span>JOIN FREE TELEGRAM CHANNEL</span>
+    </a>
+
+    <p class="micro">విద్యా సమాచారం మాత్రమే • చేరడం స్వచ్ఛందం</p>
+
+    <p class="disclaimer">
+      మార్కెట్‌లో పెట్టుబడులు ప్రమాదానికి లోబడి ఉంటాయి. ఇక్కడి సమాచారం
+      విద్యా ప్రయోజనాల కోసం మాత్రమే; ఇది పెట్టుబడి సలహా లేదా కొనుగోలు/అమ్మకం
+      సిఫార్సు కాదు. లాభాలకు ఎలాంటి హామీ లేదు.
+    </p>
+
+    <nav class="legal-links" aria-label="Legal information">
+      <button type="button" data-modal="terms">నిబంధనలు</button>
+      <button type="button" data-modal="privacy">గోప్యతా విధానం</button>
+      <button type="button" data-modal="disclaimer">డిస్క్లైమర్</button>
+    </nav>
+  </main>
+
+  <section class="modal" id="legalModal" role="dialog" aria-modal="true"
+           aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button class="close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-copy" id="modalCopy"></div>
+    </div>
+  </section>
+
+  <script>
+    const joinButton = document.getElementById("joinButton");
+
+    // Subscribe event sirf CTA click par fire hota hai.
+    joinButton.addEventListener("click", function () {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Subscribe");
+      }
+    });
+
+    const legalContent = {
+      terms: {
+        title: "వినియోగ నిబంధనలు",
+        html: `
+          <p><strong>చివరిగా నవీకరించిన తేదీ:</strong> 30 నవంబర్ 2026</p>
+          <p>Trade With Munaaf పేజీ మరియు సంబంధిత Telegram కమ్యూనిటీ మార్కెట్ విద్య, సాధారణ సమాచారం మరియు అవగాహన కోసం అందించబడుతున్నాయి.</p>
+          <h3>విద్యా ప్రయోజనం</h3>
+          <p>ఇక్కడి పోస్టులు, చర్చలు మరియు ఉదాహరణలు వ్యక్తిగత పెట్టుబడి లేదా ట్రేడింగ్ సలహా కావు. ఏదైనా నిర్ణయం తీసుకునే ముందు మీ స్వంత పరిశోధన చేయండి; అవసరమైతే అర్హత కలిగిన ఆర్థిక నిపుణుడిని సంప్రదించండి.</p>
+          <h3>ప్రమాదం మరియు బాధ్యత</h3>
+          <p>స్టాక్ మార్కెట్ మరియు ఇతర ఆర్థిక సాధనాల్లో నష్టపోయే ప్రమాదం ఉంటుంది. గత పనితీరు భవిష్యత్ ఫలితాలకు హామీ కాదు. మీ నిర్ణయాలు మరియు వాటి ఫలితాలకు మీరే బాధ్యత వహిస్తారు.</p>
+          <h3>బాహ్య సేవలు</h3>
+          <p>Telegram వంటి మూడవ పక్ష సేవలను ఉపయోగించినప్పుడు వాటి స్వంత నిబంధనలు మరియు గోప్యతా విధానాలు వర్తిస్తాయి. ఆ సేవల లభ్యత లేదా నిర్వహణపై మాకు నియంత్రణ ఉండదు.</p>
+          <h3>సమాచార మార్పులు</h3>
+          <p>ఈ పేజీలోని సమాచారం ముందస్తు నోటీసు లేకుండా మారవచ్చు. ఈ పేజీని ఉపయోగించడం ద్వారా మీరు ఈ నిబంధనలను అంగీకరిస్తున్నారు.</p>
+        `
+      },
+      privacy: {
+        title: "గోప్యతా విధానం",
+        html: `
+          <p><strong>చివరిగా నవీకరించిన తేదీ:</strong> 30 నవంబర్ 2026</p>
+          <p>ఈ పేజీ ద్వారా మేము నేరుగా పేరు, ఫోన్ నంబర్ లేదా ఆర్థిక వివరాలను అడగము. Telegram లింక్‌ను ఎంచుకుంటే, మీరు Telegram సేవకు వెళ్తారు; అక్కడ వారి గోప్యతా విధానం వర్తిస్తుంది.</p>
+          <h3>Meta Pixel</h3>
+          <p>ఈ వెబ్‌పేజీలో Meta Pixel ఉంది. ఇది పేజీ సందర్శన మరియు CTA క్లిక్ వంటి ఈవెంట్‌లను కొలవడంలో సహాయపడుతుంది. Meta తన సేవల ప్రకారం సాంకేతిక లేదా బ్రౌజర్ సమాచారం సేకరించవచ్చు. Meta గోప్యతా విధానాన్ని పరిశీలించండి.</p>
+          <h3>కుకీలు మరియు ఎంపికలు</h3>
+          <p>Meta లేదా మీ బ్రౌజర్ కుకీలు/సారూప్య సాంకేతికతలను ఉపయోగించవచ్చు. మీ బ్రౌజర్ సెట్టింగ్‌లలో వాటిని నియంత్రించవచ్చు; కొన్ని కొలత ఫీచర్లు ప్రభావితమవవచ్చు.</p>
+          <h3>విధాన నవీకరణలు</h3>
+          <p>ఈ విధానం కాలానుగుణంగా నవీకరించబడవచ్చు. ఈ పేజీలో ప్రచురించిన తాజా సంస్కరణ వర్తిస్తుంది.</p>
+        `
+      },
+      disclaimer: {
+        title: "ప్రమాద ప్రకటన",
+        html: `
+          <p>Trade With Munaaf అందించే సమాచారం స్టాక్ మార్కెట్ విద్య మరియు సాధారణ అవగాహన కోసం మాత్రమే.</p>
+          <p>ఇది పెట్టుబడి సలహా, ఆర్థిక సలహా, పరిశోధన నివేదిక, ట్రేడింగ్ సిగ్నల్ లేదా ఏదైనా సెక్యూరిటీని కొనుగోలు/అమ్మాలని చేసే సిఫార్సు కాదు.</p>
+          <p>మార్కెట్ పెట్టుబడులు ప్రమాదానికి లోబడి ఉంటాయి; పెట్టుబడి చేసిన మొత్తంలో కొంత లేదా మొత్తం నష్టం సంభవించవచ్చు. లాభాలు లేదా నిర్దిష్ట ఫలితాలకు హామీ ఇవ్వబడదు.</p>
+          <p>ఏ నిర్ణయానికి ముందైనా మీ లక్ష్యాలు, ఆర్థిక పరిస్థితి మరియు రిస్క్‌ను పరిశీలించండి. అవసరమైతే SEBI-నమోదిత ఆర్థిక నిపుణుడి సలహా పొందండి.</p>
+        `
+      }
+    };
+
+    const modal = document.getElementById("legalModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCopy = document.getElementById("modalCopy");
+
+    document.querySelectorAll("[data-modal]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const content = legalContent[button.dataset.modal];
+        modalTitle.textContent = content.title;
+        modalCopy.innerHTML = content.html;
+        modal.classList.add("open");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    document.querySelector(".close").addEventListener("click", closeModal);
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeModal();
+    });
+  </script>
+</body>
+</html>
